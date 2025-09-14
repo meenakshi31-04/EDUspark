@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STEM Connect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Profile Icon Top Right */
+    .profile-btn {
+      position: fixed;
+      top: 30px;
+      right: 40px;
+      background: lightblue;
+      color: white;
+      font-size: 20px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .profile-btn:hover {
+      background: #004080;
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 60px 10%;
+    }
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #002147;
+      text-align: center;
+    }
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: auto;
+      color: #555;
+      font-size: 16px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+    .emoji {
+      font-size: 70px;
+      padding-bottom: 15px;
+    }
+    .welcome-box {
+      background: #ffffff;
+      padding: 30px 50px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .welcome-box h1 {
+      color: #002147;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Profile Button -->
+  <div class="profile-btn" onclick="openProfile()">👤</div>
+
+  <section>
+    <h3 class="section-title">STEM Learning Hub</h3>
+    
+    <div class="welcome-box">
+      <h1 id="greeting">Welcome</h1>
+      <p>You're now in Connect Sphere's STEM Education Page</p>
+    </div>
+
+    <script>
+      const name = localStorage.getItem("connectSphereUsername") || "Student";
+      document.getElementById("greeting").innerText = `Hello ${name}, Welcome to STEM Connect!`;
+
+      function openProfile() {
+        window.location.href = "profile.html"; // open profile page
+      }
+    </script>
+
+    <br><br>
+    <p class="section-subtitle">Explore interactive games, AR videos, and challenges across STEM subjects to make learning fun and rewarding.</p>
+
+    <div class="cards">
+      <div class="card"><a href="science.html" style="text-decoration:none;color:black">
+        <div class="emoji">🔬</div>
+        <h3>Science</h3>
+        <p>Experiments & Quizzes</p>
+      </div></a>
+      <div class="card"><a href="technology.html" style="text-decoration:none;color:black">
+        <div class="emoji">💻</div>
+        <h3>Technology</h3>
+        <p>Smart Digital Tools</p>
+      </div></a>
+      <div class="card"><a href="engineering.html" style="text-decoration:none;color:black">
+        <div class="emoji">🏗️</div>
+        <h3>Engineering</h3>
+        <p>Design & Innovate</p>
+      </div></a>
+      <div class="card"><a href="mathematics.html" style="text-decoration:none;color:black">
+        <div class="emoji">➗</div>
+        <h3>Mathematics</h3>
+        <p>Logic & Problem-Solving</p>
+      </div></a>
+      <div class="card"><a href="english.html" style="text-decoration:none;color:black">
+        <div class="emoji">📖</div>
+        <h3>English</h3>
+        <p>Grammar & Vocabulary</p>
+      </div></a>
+    <div class="card"><a href="quiz.html" style="text-decoration:none;color:black">
+        <div class="emoji">🎯</div>
+        <h3>Quiz to earn coins</h3>
+        <p>useful for improving knowledge</p>
+      </div></a>
+
+      <div class="card"><a href="store.html" style="text-decoration:none;color:black">
+        <div class="emoji">🛒</div>
+        <h3>Store</h3>
+        <p>Available things buying</p>
+      </div></a>
+      <div class="card"><a href="more_subjects.html" style="text-decoration:none;color:black">
+        <div class="emoji">✨</div>
+        <h3>More...</h3>
+        <p>Extra Skills Hub</p>
+      </div></a>
+    </div>
+  </section>
+</body>
+</html>
+

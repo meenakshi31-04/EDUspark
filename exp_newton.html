@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newton's Laws Experiment</title>
+  <style>
+    body { font-family: "Segoe UI", Arial; background: #f4f7fa; text-align: center; padding: 20px; }
+    canvas { border: 2px solid #002147; border-radius: 10px; background: #ffffff; margin-top: 20px; }
+    .btn { margin: 10px; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; }
+    .try { background: #ffc107; }
+    .success { background: #28a745; color: white; }
+    .fail { background: #dc3545; color: white; }
+    .video-section { display: none; margin-top: 20px; }
+    .description { margin-top: 20px; max-width: 800px; background: white; padding: 20px; border-radius: 10px; margin-left: auto; margin-right: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: left; }
+  </style>
+</head>
+<body>
+  <h2>⚡ Newton's Laws Experiment</h2>
+  <p>Apply force to move the toy car. Observe acceleration.</p>
+
+  <button class="btn try" onclick="applyForce(2)">Apply Small Force</button>
+  <button class="btn try" onclick="applyForce(5)">Apply Big Force</button>
+  <button class="btn" onclick="resetCar()">Reset</button>
+
+  <br>
+  <canvas id="simCanvas" width="600" height="200"></canvas>
+
+  <!-- Success / Fail -->
+  <div style="margin-top:20px;">
+    <button class="btn success" onclick="markResult(true)">✅ I Succeeded</button>
+    <button class="btn fail" onclick="markResult(false)">❌ I Failed</button>
+  </div>
+
+  <!-- Video Section -->
+  <div class="video-section" id="videoSection">
+    <h3>▶ Play Experiment Video</h3>
+    <video width="600" controls>
+      <source src="videos/newton_demo.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+  </div>
+
+  <!-- Explanation -->
+  <div class="description">
+    <h3>📘 Explanation</h3>
+    <p>This experiment shows Newton’s Second Law (F = ma). The car accelerates more when larger force is applied.</p>
+    <h3>✅ Solution</h3>
+    <p>If you failed to show the effect, try using smoother surface and lighter car. In simulation or video, you can clearly see the difference in acceleration.</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let carX = 50, velocity = 0, acceleration = 0;
+
+    function drawCar() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = "#ccc"; ctx.fillRect(0,150,canvas.width,5);
+      ctx.fillStyle = "#002147"; ctx.fillRect(carX,100,100,40);
+      ctx.beginPath(); ctx.arc(carX+20,145,10,0,Math.PI*2);
+      ctx.arc(carX+80,145,10,0,Math.PI*2);
+      ctx.fillStyle="black"; ctx.fill();
+      ctx.fillStyle="black"; ctx.fillText("Car", carX+40,95);
+    }
+    function update(){ velocity+=acceleration; carX+=velocity; if(carX>canvas.width) carX=-100; drawCar(); requestAnimationFrame(update);}
+    function applyForce(f){ acceleration=f*0.01; setTimeout(()=>acceleration=0,2000);}
+    function resetCar(){ carX=50; velocity=0; acceleration=0; drawCar();}
+    function markResult(success){
+      if(success){ alert("🎉 Great job! You completed Newton’s Laws Experiment."); }
+      else{ document.getElementById("videoSection").style.display="block"; alert("Don’t worry! Watch the video to understand better."); }
+    }
+    update();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Connect Sphere</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Create Account</h2>
+    <form id="signupform">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter your username" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your Email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+      
+      <label for="confirmpassword">Confirm Password</label>
+      <input type="password" id="confirmpassword" placeholder="Enter your password" required>
+	
+	
+      <button type="submit">Create Account</button>
+      <p>Already have an account? <a href="loginform.html"><b>Login</b></a></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("signupform").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value;
+      localStorage.setItem("connectSphereUsername", username);
+      window.location.href = "loginform.html";
+    });
+  </script>
+
+<script>
+  document.getElementById("signupform").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    // Save to localStorage
+    localStorage.setItem("connectSphereUsername", username);
+    localStorage.setItem("connectSphereEmail", email);
+    localStorage.setItem("connectSpherePassword", password);
+
+    // Redirect to service page (or login page if you prefer)
+    window.location.href = "loginform.html";
+  });
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM Mixed Quiz</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#f6f8fa;margin:0;color:#333}
+  header{background:#002147;color:#fff;padding:15px;text-align:center;font-size:22px}
+  .wrapper{max-width:820px;margin:30px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,0.1)}
+  h2{text-align:center}
+  .nav{text-align:center;margin-top:20px}
+  button{background:#002147;color:#fff;border:none;padding:8px 30px;border-radius:6px;margin:5px;cursor:pointer}
+  button:hover{background:#014080}
+  .coins{text-align:center;font-size:18px;color:#014080;margin-top:15px}
+</style>
+</head>
+<body>
+
+<header>🌐 STEM Mixed Quiz – All Subjects</header>
+
+<div class="wrapper">
+  <h2>Select Difficulty</h2>
+  <div style="text-align:center;">
+    <button onclick="startQuiz('easy')">Easy</button>
+    <button onclick="startQuiz('medium')">Medium</button>
+    <button onclick="startQuiz('hard')">Hard</button>
+  </div>
+
+  <div id="quizBox" style="display:none;">
+    <h3 id="quizTitle"></h3>
+    <div id="questionArea"></div>
+    <div class="nav">
+      <button id="prevBtn">Previous</button>
+      <button id="nextBtn">Next</button>
+      <button id="submitBtn" style="display:none;">Claim Coins</button>
+    </div>
+    <div class="coins" id="coinResult"></div>
+  </div>
+</div>
+
+<script>
+/* ---- Quiz Data: Mix of all subjects ---- */
+const mixedQuestions = {
+  easy: [
+    {q:"SI unit of speed?",opts:["m/s","km","kg","sec"],a:"m/s"},
+    {q:"Bridge material?",opts:["Steel","Paper","Glass","Wood"],a:"Steel"},
+    {q:"CPU is?",opts:["Brain","Memory","Disk","Port"],a:"Brain"},
+    {q:"Solve 2+3?",opts:["5","6","4","2"],a:"5"},
+    {q:"WWW stands for?",opts:["World Wide Web","Web World Wide","Wire World","None"],a:"World Wide Web"},
+    {q:"Pulleys help in?",opts:["Lifting","Cooking","Coding","Sleeping"],a:"Lifting"},
+    {q:"Root of 81?",opts:["9","8","7","6"],a:"9"},
+    {q:"Primary storage?",opts:["RAM","SSD","USB","CD"],a:"RAM"},
+    {q:"Ohm’s law relates?",opts:["V,I,R","m,g,h","None","W/t"],a:"V,I,R"},
+    {q:"Equation y=mx+c is?",opts:["Line","Circle","Parabola","None"],a:"Line"}
+  ],
+  medium: [
+    {q:"Unit of acceleration?",opts:["m/s²","m/s","kg","J"],a:"m/s²"},
+    {q:"Power formula?",opts:["W/t","F×d","mgh","I²R"],a:"W/t"},
+    {q:"SQL is for?",opts:["Database","Design","Paint","Docs"],a:"Database"},
+    {q:"(x+2)(x+3)=",opts:["x²+5x+6","x²+5","x²+3","x²+6"],a:"x²+5x+6"},
+    {q:"Momentum = ?",opts:["mv","ma","v/a","m+v"],a:"mv"},
+    {q:"Git is?",opts:["Version control","Language","Hardware","OS"],a:"Version control"},
+    {q:"HCF of 12,16?",opts:["4","8","2","12"],a:"4"},
+    {q:"Area under v–t graph?",opts:["Displacement","Speed","Mass","Power"],a:"Displacement"},
+    {q:"Voltage unit?",opts:["V","W","Ω","A"],a:"V"},
+    {q:"Derivative of x²?",opts:["2x","x²","x","1"],a:"2x"}
+  ],
+  hard: [
+    {q:"Disp after4s u=0 a=5?",opts:["40","20","5","80"],a:"40"},
+    {q:"Efficiency formula?",opts:["Output/Input","Input/Output","None","P/W"],a:"Output/Input"},
+    {q:"Big-O of binary search?",opts:["O(log n)","O(n)","O(1)","O(n²)"],a:"O(log n)"},
+    {q:"Log₂8?",opts:["3","2","4","8"],a:"3"},
+    {q:"Momentum unit?",opts:["kg·m/s","N","J","Pa"],a:"kg·m/s"},
+    {q:"Pascal’s law is about?",opts:["Fluids","Gas","Solids","Light"],a:"Fluids"},
+    {q:"Stack follows?",opts:["LIFO","FIFO","None","RIFO"],a:"LIFO"},
+    {q:"∫cos x dx?",opts:["sin x","-sin x","cos x","x"],a:"sin x"},
+    {q:"Slope v–t graph?",opts:["Acc","Speed","None","Time"],a:"Acc"},
+    {q:"Solve x²-5x+6=0?",opts:["2 or3","6 or5","0","1 or2"],a:"2 or3"}
+  ]
+};
+
+/* ---- State ---- */
+let level="",index=0,questions=[],coins=0;
+
+/* ---- Start ---- */
+function startQuiz(lvl){
+  level=lvl;
+  questions=[...mixedQuestions[lvl]].map(q=>({...q,user:null}));
+  index=0;coins=0;
+  document.getElementById("quizBox").style.display="block";
+  renderQuestion();
+}
+
+/* ---- Render ---- */
+function renderQuestion(){
+  const q=questions[index];
+  let html=`<p><b>Q${index+1}:</b> ${q.q}</p>`;
+  q.opts.forEach(opt=>{
+    const checked=q.user===opt?"checked":"";
+    html+=`<label><input type="radio" name="opt" value="${opt}" ${checked}> ${opt}</label><br>`;
+  });
+  document.getElementById("quizTitle").textContent=`Difficulty: ${level.toUpperCase()}  | Question ${index+1} of ${questions.length}`;
+  document.getElementById("questionArea").innerHTML=html;
+
+  document.getElementById("prevBtn").style.display=index>0?"inline-block":"none";
+  document.getElementById("nextBtn").style.display=index<questions.length-1?"inline-block":"none";
+  document.getElementById("submitBtn").style.display=index===questions.length-1?"inline-block":"none";
+  document.getElementById("coinResult").textContent="";
+}
+
+/* ---- Navigation ---- */
+document.getElementById("prevBtn").onclick=()=>{saveAns();index--;renderQuestion();}
+document.getElementById("nextBtn").onclick=()=>{saveAns();index++;renderQuestion();}
+document.getElementById("submitBtn").onclick=()=>{saveAns();finishQuiz();};
+
+function saveAns(){
+  const sel=document.querySelector("input[name='opt']:checked");
+  if(sel) questions[index].user=sel.value;
+}
+
+/* ---- Finish ---- */
+function finishQuiz(){
+  const value={easy:1,medium:2,hard:3}[level];
+  coins=0;
+  questions.forEach(q=>{ if(q.user===q.a) coins+=value; });
+  document.getElementById("coinResult").textContent=`🎉 You earned ${coins} coins in the ${level} Mixed Quiz!`;
+  document.getElementById("prevBtn").style.display="none";
+  document.getElementById("nextBtn").style.display="none";
+  document.getElementById("submitBtn").style.display="none";
+}
+</script>
+
+</body>
+</html>

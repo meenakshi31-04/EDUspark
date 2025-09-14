@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edu Spark - Profile</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f7fa;
+      color: #333;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: #002147;
+      color: white;
+      padding: 15px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 { font-size: 20px; }
+    .profile-header {
+      background: white;
+      margin: 30px auto 20px;
+      width: 80%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+    .profile-header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #002147;
+    }
+    .profile-info h2 { margin-bottom: 8px; color: #002147; }
+    .profile-info p { color: #666; }
+    .btn-edit {
+      margin-top: 10px;
+      background: #002147;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .profile-sections {
+      width: 80%;
+      margin: auto;
+      flex-grow: 1;
+    }
+    .section {
+      background: white;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      cursor: pointer;
+    }
+    .section:hover { background: #f0f5ff; }
+    .section h3 {
+      margin-bottom: 8px;
+      color: #002147;
+      border-left: 4px solid #002147;
+      padding-left: 10px;
+    }
+    .logout-btn {
+      margin: 20px auto;
+      display: block;
+      width: 200px;
+      padding: 12px;
+      background: #d9534f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .logout-btn:hover { background: #c9302c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Edu Spark</h1>
+    <a href="stem.html" style="color:white;text-decoration:none;">🏠 Home</a>
+  </header>
+
+  <!-- Profile Section -->
+  <div class="profile-header">
+ <!--   <img src="https://via.placeholder.com/120" alt="Profile Picture">	-->
+
+
+ <!-- Profile Picture Section -->
+<div>
+  <img id="profilePic" src="https://via.placeholder.com/120" 
+       alt="Profile Picture" 
+       style="width:120px;height:120px;border-radius:50%;border:3px solid #002147;object-fit:cover;">
+  <br>
+  <input type="file" id="uploadPic" accept="image/*" style="display:none;">
+  <button onclick="document.getElementById('uploadPic').click()" 
+          style="margin-top:10px;padding:6px 12px;background:#002147;color:white;border:none;border-radius:6px;cursor:pointer;">
+    🖼 Change Photo
+  </button>
+</div>
+
+<script>
+  // Load saved profile picture (if available)
+  const storedPic = localStorage.getItem("connectSpherePic");
+  if (storedPic) {
+    document.getElementById("profilePic").src = storedPic;
+  }
+
+  // Upload new profile picture
+  document.getElementById("uploadPic").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const imgUrl = event.target.result;
+        document.getElementById("profilePic").src = imgUrl;
+        localStorage.setItem("connectSpherePic", imgUrl); // save image
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+
+
+
+
+    <div class="profile-info">
+      <h2 id="profileName">Student Name</h2>
+      <p id="profileGrade">Class: 6</p>
+      <p id="profileSchool">School: XYZ Public School</p>
+      <button class="btn-edit" onclick="editProfile()">✏️ Edit Profile</button>
+    </div>
+  </div>
+
+  <!-- Sections -->
+  <div class="profile-sections">
+    <div class="section">
+      <h3>🎓 Education</h3>
+      <p id="profileEducation">Currently studying in Class 6–12</p>
+    </div>
+
+    <div class="section" onclick="openDashboard()">
+      <h3>📊 Dashboard</h3>
+      <p>Check your quiz performance and progress</p>
+    </div>
+  </div>
+
+  <!-- Logout Button -->
+  <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+
+  <script>
+    // Load profile info from localStorage
+    const storedName = localStorage.getItem("connectSphereUsername") || "Student Name";
+    const storedGrade = localStorage.getItem("connectSphereGrade") || "6";
+    const storedSchool = localStorage.getItem("connectSphereSchool") || "XYZ Public School";
+
+    document.getElementById("profileName").innerText = storedName;
+    document.getElementById("profileGrade").innerText = "Class: " + storedGrade;
+    document.getElementById("profileSchool").innerText = "School: " + storedSchool;
+    document.getElementById("profileEducation").innerText = "Currently studying in Class " + storedGrade;
+
+    function editProfile() {
+      let newName = prompt("Update your name:", storedName);
+      let newGrade = prompt("Update your class (6–12):", storedGrade);
+      let newSchool = prompt("Update your school:", storedSchool);
+
+      if(newName) {
+        localStorage.setItem("connectSphereUsername", newName);
+        document.getElementById("profileName").innerText = newName;
+      }
+      if(newGrade) {
+        localStorage.setItem("connectSphereGrade", newGrade);
+        document.getElementById("profileGrade").innerText = "Class: " + newGrade;
+        document.getElementById("profileEducation").innerText = "Currently studying in Class " + newGrade;
+      }
+      if(newSchool) {
+        localStorage.setItem("connectSphereSchool", newSchool);
+        document.getElementById("profileSchool").innerText = "School: " + newSchool;
+      }
+
+      alert("Profile updated!");
+    }
+
+    function openDashboard() {
+      window.location.href = "dashboard.html"; // link to dashboard page
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "index.html"; // go back to login page
+    }
+  </script>
+  
+  
+<!-- Grade selection inside profile -->
+<div class="profile-section">
+  <label for="grade"><strong>Grade:</strong></label>
+  <select id="grade" onchange="saveGrade()">
+    <option value="">-- Select Grade --</option>
+    <option value="6">Grade 6</option>
+    <option value="7">Grade 7</option>
+    <option value="8">Grade 8</option>
+    <option value="9">Grade 9</option>
+    <option value="10">Grade 10</option>
+    <option value="11">Grade 11</option>
+    <option value="12">Grade 12</option>
+  </select>
+</div>
+
+<script>
+  // Load saved grade if already in localStorage
+  window.onload = function() {
+    const savedGrade = localStorage.getItem("studentGrade");
+    if (savedGrade) {
+      document.getElementById("grade").value = savedGrade;
+    }
+  };
+
+  // Save grade whenever student selects/updates it
+  function saveGrade() {
+    const grade = document.getElementById("grade").value;
+    if (grade) {
+      localStorage.setItem("studentGrade", grade);
+      alert("✅ Grade saved: " + grade + ". All subjects will now load only Grade " + grade + " content.");
+    }
+  }
+</script>
+  
+  
+
+
+
+</body>
+</html>
+

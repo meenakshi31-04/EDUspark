@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STEM Connect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Profile Menu */
+    .profile-container {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .profile-btn {
+      background: #002147;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      background: white;
+      border-radius: 10px;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      min-width: 180px;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 12px 15px;
+      color: #333;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .dropdown a:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Profile Button -->
+  <div class="profile-container">
+    <button class="profile-btn" onclick="toggleDropdown()">👤 Profile</button>
+    <div id="profileDropdown" class="dropdown">
+      <a href="#" onclick="viewProfile()">View Profile</a>
+      <a href="#" onclick="editProfile()">Edit Profile</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <section>
+    <h3 class="section-title">STEM Learning Hub</h3>
+    
+    <div class="welcome-box">
+      <h1 id="greeting">Welcome</h1>
+      <p>You're now in Connect Sphere's STEM Education Page</p>
+    </div>
+
+    <script>
+      const name = localStorage.getItem("connectSphereUsername") || "Student";
+      document.getElementById("greeting").innerText = `Hello ${name}, Welcome to STEM Connect!`;
+
+      function toggleDropdown() {
+        const dropdown = document.getElementById("profileDropdown");
+        dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+      }
+
+      function viewProfile() {
+        alert("Profile Information:\nName: " + name + "\nRole: Student");
+      }
+
+      function editProfile() {
+        let newName = prompt("Enter your new name:", name);
+        if (newName) {
+          localStorage.setItem("connectSphereUsername", newName);
+          document.getElementById("greeting").innerText = `Hello ${newName}, Welcome to STEM Connect!`;
+          alert("Profile updated!");
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("connectSphereUsername");
+        window.location.href = "index.html"; // change to your login page
+      }
+
+      // Close dropdown if clicked outside
+      window.onclick = function(event) {
+        if (!event.target.matches('.profile-btn')) {
+          const dropdown = document.getElementById("profileDropdown");
+          if (dropdown.style.display === "block") {
+            dropdown.style.display = "none";
+          }
+        }
+      }
+    </script>
+
+    <br><br>
+    <p class="section-subtitle">Explore interactive games, AR videos, and challenges across STEM subjects to make learning fun and rewarding.</p>
+
+    <div class="cards">
+      <div class="card"><a href="science.html" style="text-decoration:none;color:black">
+        <div class="emoji">🔬</div>
+        <h1>Science</h1>
+        <p>Perform virtual experiments, nature quests, puzzles & quizzes with AR explanations.</p>
+      </div></a>
+      <div class="card"><a href="technology.html" style="text-decoration:none;color:black">
+        <div class="emoji">💻</div>
+        <h1>Technology</h1>
+        <p>Play smart farming, digital story creator, and basics explorer with 3D/AR videos.</p>
+      </div></a>
+      <div class="card"><a href="engineering.html" style="text-decoration:none;color:black">
+        <div class="emoji">🏗️</div>
+        <h1>Engineering</h1>
+        <p>Design smart cities, explore devices, and innovate through gamified projects.</p>
+      </div></a>
+      <div class="card"><a href="mathematics.html" style="text-decoration:none;color:black">
+        <div class="emoji">➗</div>
+        <h1>Mathematics</h1>
+        <p>Solve market challenges, strengthen basics, and unlock real-world problem-solving.</p>
+      </div></a>
+      <div class="card"><a href="english.html" style="text-decoration:none;color:black">
+        <div class="emoji">📖</div>
+        <h1>English</h1>
+        <p>Improve grammar, vocabulary, and communication through interactive challenges.</p>
+      </div></a>
+      <div class="card"><a href="more_subjects.html" style="text-decoration:none;color:black">
+        <div class="emoji">✨</div>
+        <h1>More...</h1>
+        <p>Discover additional skills and future-ready topics to enhance your learning journey.</p>
+      </div></a>
+    </div>
+  </section>
+</body>
+</html>
+

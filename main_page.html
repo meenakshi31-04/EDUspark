@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connect Sphere</title>
+  <link href="homestyle.css" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="/home/rgukt/Documents/SIH/eduspark.png" style="height: 60px; width: 60px; border-radius: 50%; object-fit: cover;"">
+    <h1>&nbsp;EduSpark</h1>
+    <nav>
+      <ul>
+        <li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li>
+        <li><a href="#">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+       <li><a href="loginform.html" class="active">Login</a></li>
+       <li><a href="signup.html" class="active">SignUp</a></li>
+       </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="rotating-icon"><!--🌐--></div>
+	 <h2>Learn STEM with Fun</h2>
+      <p>Interactive games, AR/VR experiments, and real-world challenges for Science, Technology, Engineering, and Mathematics.</p>
+     <!-- <button onclick="location.href='index.html'">Get Started</button>	-->
+          <div class="cta">
+      <a href="loginform.html" style="color:white;text-decoration:none;"><button class="get-started">Get Started</button></a>
+      <button class="learn-more"><a href="learn_more.html" style="color:white;text-decoration:none;">Learn More</a></button>
+    </div>
+    </div>
+  </section>
+
+
+  <section class="features">
+ <div class="feature-box">
+      <h3>Interactive Learning</h3>
+      <p>Play-based modules to make STEM engaging.</p>
+    </div>
+    <div class="feature-box">
+      <h3>Gamified Challenges</h3>
+      <p>Compete, solve, and win rewards in quizzes.</p>
+    </div>
+    <div class="feature-box">
+      <h3>AR/VR Integration</h3>
+      <p>Experience experiments and models in 3D.</p>
+    </div>
+    <div class="feature-box">
+      <h3>Future Skills</h3>
+      <p>Prepare for innovation with problem-solving.</p>
+</div>
+  </section>
+
+
+
+  <footer>
+    &copy; 2025 EduSpark. All rights reserved.
+  </footer>
+
+  <script>
+    function showLogin(role) {
+      document.getElementById("loginTitle").innerText = role + " Login";
+      document.getElementById("loginPopup").style.display = "block";
+    }
+
+    function closeLogin() {
+      document.getElementById("loginPopup").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEM Connect - Science Virtual Lab</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f7fa; margin: 0; padding: 0; color: #333; }
+    header { background: #002147; color: white; padding: 15px; text-align: center; font-size: 20px; }
+    .search-bar { margin: 20px auto; text-align: center; }
+    .search-bar input { width: 70%; padding: 10px; border: 2px solid #002147; border-radius: 8px; font-size: 16px; }
+    .subjects { display: flex; justify-content: center; gap: 30px; margin: 20px; flex-wrap: wrap; }
+    .subject-card { background: white; width: 200px; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; transition: 0.3s; }
+    .subject-card:hover { transform: translateY(-8px); box-shadow: 0 6px 14px rgba(0,0,0,0.15); }
+    .experiments { width: 80%; margin: 20px auto; display: none; }
+    .experiment { background: white; padding: 15px; border-radius: 8px; margin: 10px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .experiment h4 { margin-bottom: 5px; color: #002147; }
+    .btn { margin-top: 8px; padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .try-btn { background: #ffc107; color: #333; }
+    .success-btn { background: #28a745; color: white; display: none; }
+    .fail-btn { background: #dc3545; color: white; display: none; }
+    .video-section { display: none; margin-top: 15px; }
+    canvas { border: 2px solid #002147; border-radius: 10px; background: #ffffff; margin-top: 15px; }
+    .description {
+      margin-top: 20px;
+      max-width: 800px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>🔬 Science Virtual Lab</header>
+
+  <!-- Search bar -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search experiments... (e.g. Newton's Laws)">
+  </div>
+
+  <!-- Subjects -->
+  <div class="subjects">
+    <div class="subject-card" onclick="showExperiments('physics')">⚡ Physics</div>
+    <div class="subject-card" onclick="showExperiments('chemistry')">⚗️ Chemistry</div>
+    <div class="subject-card" onclick="showExperiments('biology')">🧬 Biology</div>
+  </div>
+
+  <!-- Experiments -->
+  <div class="experiments" id="experimentList"></div>
+
+  <script>
+    // ✅ Database of experiments (3 per grade, per subject)
+    const experiments = {
+      physics: [
+        { grade: "6", title: "Magnetism Basics", example: "Attraction & repulsion with bar magnets." },
+        { grade: "6", title: "Simple Machines", example: "Lever, pulley, inclined plane models." },
+        { grade: "6", title: "Friction Test", example: "Sliding a block on different surfaces." },
+
+        { grade: "7", title: "Sound Waves", example: "Tuning fork vibration demo." },
+        { grade: "7", title: "Heat Transfer", example: "Conduction with metal rod." },
+        { grade: "7", title: "Reflection of Light", example: "Mirror and torchlight." },
+
+        { grade: "8", title: "Newton's Laws", example: "Toy car push & pull experiment." },
+        { grade: "8", title: "Pressure in Liquids", example: "Bottle with holes at different heights." },
+        { grade: "8", title: "Buoyancy", example: "Objects floating & sinking in water." },
+
+        { grade: "9", title: "Work & Energy", example: "Pendulum energy conversion." },
+        { grade: "9", title: "Gravitation", example: "Ball drop in vacuum vs air." },
+        { grade: "9", title: "Lenses", example: "Convex lens focusing light." },
+
+        { grade: "10", title: "Light Refraction", example: "Glass of water bending straw." },
+        { grade: "10", title: "Electric Circuits", example: "Bulb-glow with battery & wires." },
+        { grade: "10", title: "Human Eye", example: "Model of eye with convex lens." },
+
+        { grade: "11", title: "Projectile Motion", example: "Ball thrown at an angle." },
+        { grade: "11", title: "Laws of Thermodynamics", example: "Heat engine demo." },
+        { grade: "11", title: "Oscillations", example: "Spring-mass system." },
+
+        { grade: "12", title: "Ohm’s Law", example: "Testing voltage & current with a bulb." },
+        { grade: "12", title: "Electromagnetic Induction", example: "Coil & magnet experiment." },
+        { grade: "12", title: "Semiconductors", example: "PN junction diode characteristics." }
+      ],
+
+      chemistry: [
+        { grade: "6", title: "Dissolving Salt", example: "Salt dissolves in water but sand doesn’t." },
+        { grade: "6", title: "Mixtures & Solutions", example: "Separating sand & iron filings." },
+        { grade: "6", title: "Rusting of Iron", example: "Exposing nails to air & water." },
+
+        { grade: "7", title: "Acid Rain Effect", example: "Chalk dissolves in vinegar." },
+        { grade: "7", title: "Physical vs Chemical Change", example: "Ice melting vs candle burning." },
+        { grade: "7", title: "Separation Techniques", example: "Filtration & evaporation." },
+
+        { grade: "8", title: "Combustion", example: "Burning candle under jar." },
+        { grade: "8", title: "Crystals", example: "Sugar crystallization." },
+        { grade: "8", title: "pH Test", example: "Using litmus paper on lemon juice." },
+
+        { grade: "9", title: "Acids & Bases", example: "Using litmus paper & lemon juice." },
+        { grade: "9", title: "Metals & Non-Metals", example: "Reaction of metals with acid." },
+        { grade: "9", title: "Electrolysis", example: "Splitting water using electricity." },
+
+        { grade: "10", title: "Chemical Reactions", example: "Color change reactions." },
+        { grade: "10", title: "Periodic Table Trends", example: "Atomic size demo." },
+        { grade: "10", title: "Carbon Compounds", example: "Soap making." },
+
+        { grade: "11", title: "Thermochemistry", example: "Heat of neutralization." },
+        { grade: "11", title: "Chemical Equilibrium", example: "Le Chatelier’s principle demo." },
+        { grade: "11", title: "Redox Reactions", example: "Rusting prevention methods." },
+
+        { grade: "12", title: "Titration", example: "Acid-base titration with indicator." },
+        { grade: "12", title: "Polymers", example: "Plastic formation process." },
+        { grade: "12", title: "Electrochemistry", example: "Galvanic cell experiment." }
+      ],
+
+      biology: [
+        { grade: "6", title: "Plant Growth", example: "Seeds sprouting with/without light." },
+        { grade: "6", title: "Parts of a Leaf", example: "Microscope observation." },
+        { grade: "6", title: "Photosynthesis", example: "Leaf starch test." },
+
+        { grade: "7", title: "Respiration", example: "Limewater turning milky with breath." },
+        { grade: "7", title: "Digestive System", example: "Model of human digestion." },
+        { grade: "7", title: "Circulation", example: "Pulse measurement." },
+
+        { grade: "8", title: "Microorganisms", example: "Yeast fermentation with sugar." },
+        { grade: "8", title: "Reproduction in Plants", example: "Flower dissection." },
+        { grade: "8", title: "Cell Structure", example: "Onion peel under microscope." },
+
+        { grade: "9", title: "DNA Basics", example: "Extracting DNA from banana." },
+        { grade: "9", title: "Human Brain", example: "Brain model observation." },
+        { grade: "9", title: "Blood Circulation", example: "Heart pumping demo." },
+
+        { grade: "10", title: "DNA Extraction", example: "Using banana & soap solution." },
+        { grade: "10", title: "Photosynthesis Factors", example: "Light & CO₂ effect." },
+        { grade: "10", title: "Respiration Rate", example: "Measuring breathing." },
+
+        { grade: "11", title: "Plant Tissues", example: "Microscope slide observation." },
+        { grade: "11", title: "Enzyme Activity", example: "Catalase in potato foam." },
+        { grade: "11", title: "Animal Tissues", example: "Histology of muscle cells." },
+
+        { grade: "12", title: "Genetics", example: "Punnett square experiment." },
+        { grade: "12", title: "Evolution", example: "Fossil models." },
+        { grade: "12", title: "Immune System", example: "Antibody-antigen model." }
+      ]
+    };
+
+    // Student grade (from profile)
+    const studentGrade = localStorage.getItem("studentGrade") || "10";
+
+    function showExperiments(subject) {
+      const list = document.getElementById("experimentList");
+      list.innerHTML = `<h2 style="color:#002147;text-align:center">${subject.toUpperCase()} Experiments (Grade ${studentGrade})</h2>`;
+
+      const gradeExperiments = experiments[subject].filter(exp => exp.grade === studentGrade);
+
+      if (gradeExperiments.length === 0) {
+        list.innerHTML += `<p style="text-align:center;color:red;">⚠️ No experiments for Grade ${studentGrade}.</p>`;
+      } else {
+        gradeExperiments.forEach((exp, index) => {
+          list.innerHTML += `
+            <div class="experiment" id="exp-${subject}-${index}">
+              <h4>Grade ${exp.grade}: ${exp.title}</h4>
+              <p>💡 Example: ${exp.example}</p>
+              <button class="btn try-btn" onclick="startExperiment('${subject}',${index},'${exp.title}')">Try Experiment</button>
+              <div class="simulation" id="sim-${subject}-${index}"></div>
+              <button class="btn success-btn" id="success-${subject}-${index}" onclick="markResult(true,'${subject}',${index})">✅ I Understood</button>
+              <button class="btn fail-btn" id="fail-${subject}-${index}" onclick="markResult(false,'${subject}',${index})">❌ I Don’t Understand</button>
+       <div class="video-section" id="video-${subject}-${index}">
+  <h4>▶ Watch Experiment Video</h4>
+  <iframe width="500" height="280"
+    src="/home/rgukt/Documents/SIH/WhatsApp Video 2025-09-14 at 7.57.45 AM.mp4"
+    title="YouTube video player" frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+              <div class="description" id="desc-${subject}-${index}">
+                <h3>📘 Explanation</h3>
+                <p id="exp-explain-${subject}-${index}"></p>
+              </div>
+            </div>`;
+        });
+      }
+      list.style.display = "block";
+    }
+
+    // Experiment handler
+    function startExperiment(subject, index, title) {
+      const simBox = document.getElementById(`sim-${subject}-${index}`);
+      simBox.innerHTML = "";
+
+      if (title.includes("Refraction")) {
+        simBox.innerHTML = `<canvas id="lightSim" width="600" height="300"></canvas>`;
+        runRefractionSim("lightSim");
+        document.getElementById(`exp-explain-${subject}-${index}`).innerHTML =
+          "Light bends when passing from air into water due to change in speed. Example: Straw in water looks bent.";
+      } else if (title.includes("Newton")) {
+        simBox.innerHTML = `<canvas id="carSim" width="500" height="200"></canvas>`;
+        runNewtonSim("carSim");
+        document.getElementById(`exp-explain-${subject}-${index}`).innerHTML =
+          "Newton's Laws describe motion: push/pull changes speed. Example: Toy car starts moving when pushed.";
+      } else {
+        simBox.innerHTML = `<p>Interactive simulation coming soon for ${title}.</p>`;
+        document.getElementById(`exp-explain-${subject}-${index}`).innerHTML =
+          `This is a theoretical explanation for ${title}.`;
+      }
+
+      document.getElementById(`success-${subject}-${index}`).style.display = "inline-block";
+      document.getElementById(`fail-${subject}-${index}`).style.display = "inline-block";
+      document.getElementById(`desc-${subject}-${index}`).style.display = "block";
+    }
+
+    function markResult(success, subject, index) {
+      if (success) {
+        alert("🎉 Great! You understood this experiment.");
+      } else {
+        alert("Don’t worry! Watch the video to learn better.");
+        document.getElementById(`video-${subject}-${index}`).style.display = "block";
+      }
+    }
+
+    // Newton’s Laws demo
+    function runNewtonSim(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext("2d");
+      let carX = 50, velocity = 0, acceleration = 0.05;
+      function draw() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle="#ccc"; ctx.fillRect(0,150,canvas.width,5);
+        ctx.fillStyle="#002147"; ctx.fillRect(carX,100,100,40);
+        ctx.beginPath(); ctx.arc(carX+20,145,10,0,Math.PI*2);
+        ctx.arc(carX+80,145,10,0,Math.PI*2); ctx.fillStyle="black"; ctx.fill();
+        carX+=velocity; velocity+=acceleration;
+        if(carX>canvas.width) {carX=50; velocity=0;}
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Light Refraction demo
+    function runRefractionSim(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#cce7ff";
+      ctx.fillRect(0, 150, canvas.width, 150);
+
+      ctx.fillStyle = "black";
+      ctx.fillText("Air", 10, 30);
+      ctx.fillText("Water", 10, 280);
+
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(300, 0);
+      ctx.lineTo(300, 300);
+      ctx.strokeStyle = "#555";
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.moveTo(150, 50);
+      ctx.lineTo(300, 150);
+      ctx.strokeStyle = "red";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillText("Incident Ray", 100, 60);
+
+      ctx.beginPath();
+      ctx.moveTo(300, 150);
+      ctx.lineTo(450, 250);
+      ctx.strokeStyle = "blue";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillText("Refracted Ray", 400, 260);
+    }
+  </script>
+</body>
+</html>
+

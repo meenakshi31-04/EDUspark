@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Connect Sphere</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter your username" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your Email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+	
+	
+      <button type="submit">Login</button>
+            <p>Don't u have an account? <a href="signup.html"><b>SignUp</b></a></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value;
+      localStorage.setItem("connectSphereUsername", username);
+      window.location.href = "stem.html";
+    });
+  </script>
+
+
+<script>
+  // Prefill login details from localStorage
+  document.addEventListener("DOMContentLoaded", function() {
+    const savedEmail = localStorage.getItem("connectSphereEmail");
+    const savedPassword = localStorage.getItem("connectSpherePassword");
+
+    if (savedEmail) document.getElementById("loginEmail").value = savedEmail;
+    if (savedPassword) document.getElementById("loginPassword").value = savedPassword;
+  });
+</script>
+
+</body>
+</html>
+

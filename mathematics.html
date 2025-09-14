@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mathematics Zone - STEM Connect</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+    }
+    section {
+      padding: 60px 10%;
+    }
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #002147;
+      text-align: center;
+    }
+    .welcome-box {
+      background: #ffffff;
+      padding: 30px 50px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+    .back-link {
+      display: block;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 16px;
+      text-decoration: none;
+      color: #002147;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <h3 class="section-title">Mathematics Zone</h3>
+
+    <div class="welcome-box">
+      <h1>➗ Explore Mathematics</h1>
+      <p>Master numbers through interactive challenges and puzzles.</p>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="mathematics_basics.html">
+        <div class="emoji">📊</div>
+        <h3>General Math Basics</h3>
+        <p>Strengthen your foundation with simple math games.</p>
+      </a>
+      <a class="card" href="mathematics_market.html">
+        <div class="emoji">🛒</div>
+        <h3>Market Solutions</h3>
+        <p>Solve real-world shopping and money-based problems.</p>
+      </a>
+      <a class="card" href="mathematics_puzzles.html">
+        <div class="emoji">🎲</div>
+        <h3>Math Puzzles</h3>
+        <p>Challenge yourself with tricky logic & number puzzles.</p>
+      </a>
+    </div>
+
+    <a class="back-link" href="stem.html">⬅ Back to STEM Hub</a>
+  </section>
+</body>
+</html>

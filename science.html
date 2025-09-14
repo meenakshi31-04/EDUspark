@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Science Lab Zone - STEM Connect</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+    }
+    section {
+      padding: 60px 10%;
+    }
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #002147;
+      text-align: center;
+    }
+    .welcome-box {
+      background: #ffffff;
+      padding: 30px 50px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+    .back-link {
+      display: block;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 16px;
+      text-decoration: none;
+      color: #002147;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <h3 class="section-title">Science Lab Zone</h3>
+
+    <div class="welcome-box">
+      <h1>🔬 Explore Science</h1>
+      <p>Play, experiment, and learn with fun challenges and AR videos.</p>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="science_lab.html">
+        <div class="emoji">🧪</div>
+        <h3>Virtual Lab Game</h3>
+        <p>Mix chemicals, test circuits, and perform safe digital experiments.</p>
+      </a>
+      <a class="card" href="science_nature.html">
+        <div class="emoji">🌱</div>
+        <h3>Nature Quest</h3>
+        <p>Explore ecosystems, plants, and wildlife through interactive quests.</p>
+      </a>
+      <a class="card" href="science_puzzle.html">
+        <div class="emoji">🧩</div>
+        <h3>Puzzle Challenges</h3>
+        <p>Solve brain-teasing science puzzles to unlock rewards.</p>
+      </a>
+      <a class="card" href="science_quiz.html">
+        <div class="emoji">❓</div>
+        <h3>Quizzes</h3>
+        <p>Test your knowledge with multi-level science quizzes. Earn coins!</p>
+      </a>
+      <a class="card" href="science_videos.html">
+        <div class="emoji">🎥</div>
+        <h3>AR/3D Videos</h3>
+        <p>Stuck in a quiz? Watch 3 AR videos for clear explanations.</p>
+      </a>
+    </div>
+
+    <a class="back-link" href="stem.html">⬅ Back to STEM Hub</a>
+  </section>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - STEM Connect</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      text-align: center;
+      color: #002147;
+      margin-bottom: 10px;
+    }
+
+    p.sub {
+      text-align: center;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-box {
+      display: flex;
+      align-items: center;
+      background: #f4f7fa;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .info-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .info-icon {
+      font-size: 30px;
+      margin-right: 15px;
+      color: #005f8e;
+    }
+
+    .info-text h3 {
+      margin: 0;
+      color: #005f8e;
+    }
+
+    .contact-form {
+      background: #f9fcff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .contact-form textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #005f8e;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #003f63;
+    }
+
+    .map {
+      margin-top: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+      margin-top: 20px;
+    }
+
+    @media(max-width: 900px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p class="sub">We’d love to hear from you! Reach out with your questions, feedback, or collaboration ideas.</p>
+
+    <div class="contact-wrapper">
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <div class="info-box">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h3>Our Address</h3>
+            <p>Edu Spark HQ,<br>Innovation Hub, Hyderabad, India</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <h3>Call Us</h3>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <h3>Email Us</h3>
+            <p>support@eduspark.com</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-icon">🌐</div>
+          <div class="info-text">
+            <h3>Website</h3>
+            <p>www.eduspark.com</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <form action="#" method="post">
+          <input type="text" name="name" placeholder="Your Full Name" required />
+          <input type="email" name="email" placeholder="Your Email Address" required />
+          <input type="text" name="subject" placeholder="Subject" required />
+          <textarea name="message" placeholder="Write your message here..." required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Google Map Embed -->
+    <div class="map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.485210027309!2d78.4866711148773!3d17.385044088071566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb977d2f014f4d%3A0x3a1b1d660f24d9eb!2sHyderabad!5e0!3m2!1sen!2sin!4v1694512345678" 
+      width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Edu Spark. All rights reserved.
+  </footer>
+
+</body>
+</html>
+

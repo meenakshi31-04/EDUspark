@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rewards Store</title>
+<style>
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f5f7fa;
+    margin:0;
+    color:#333;
+  }
+  header{
+    background:#002147;
+    color:#fff;
+    padding:16px;
+    text-align:center;
+    font-size:24px;
+  }
+  .wrapper{
+    max-width:900px;
+    margin:30px auto;
+    padding:20px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.12);
+  }
+  .coins{
+    font-size:20px;
+    color:#014080;
+    margin:15px;
+    text-align:center;
+  }
+  .store{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+  }
+  .card{
+    width:190px;
+    background:#fff;
+    border-radius:12px;
+    padding:16px;
+    text-align:center;
+    box-shadow:0 6px 12px rgba(0,0,0,0.12);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 8px 18px rgba(0,0,0,0.18);
+  }
+  .card h4{
+    margin:10px 0 6px;
+    font-size:18px;
+  }
+  .price{
+    font-size:16px;
+    color:#555;
+  }
+  button{
+    background:#002147;
+    color:#fff;
+    border:none;
+    padding:8px 16px;
+    border-radius:6px;
+    margin-top:10px;
+    cursor:pointer;
+  }
+  button:hover{
+    background:#014080;
+  }
+</style>
+</head>
+<body>
+
+<header>🎁 Rewards Store</header>
+
+<div class="wrapper">
+  <div class="coins">
+    Your Claimed Coins: <span id="wallet">0</span> 🪙
+  </div>
+
+  <div class="store" id="storeItems"></div>
+</div>
+
+<script>
+window.onload = function(){
+
+  // --- Load coins safely ---
+  let wallet = parseInt(localStorage.getItem("walletCoins"));
+  if(isNaN(wallet)) wallet = 0;
+  document.getElementById("wallet").textContent = wallet;
+
+  // --- Store catalog ---
+  const storeCatalog = [
+    { name: "🎥 Video Class Pack", price: 100 },
+    { name: "✍️ STEM Pen Set", price: 50 },
+    { name: "📚 Reference Book", price: 800 },
+    { name: "🛠️ Engineering Kit", price: 150 },
+    { name: "💻 Technology eBook", price: 600 },
+    { name: "🔬 Science Lab Mini", price: 1200 },
+    { name: "📒 Math Workbook", price: 700 }
+  ];
+
+  // --- Render store ---
+  const cont = document.getElementById("storeItems");
+  storeCatalog.forEach((item, i) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `
+      <h4>${item.name}</h4>
+      <p class="price">Price: ${item.price} 🪙</p>
+      <button onclick="buyItem(${i})">Buy</button>
+    `;
+    cont.appendChild(c);
+  });
+
+  // --- Buy function (inside onload so wallet is in scope) ---
+  window.buyItem = function(i){
+    const cost = storeCatalog[i].price;
+    if(wallet >= cost){
+      wallet -= cost;
+      localStorage.setItem("walletCoins", wallet);
+      document.getElementById("wallet").textContent = wallet;
+      alert('\✅ You bought "${storeCatalog[i].name}" for \${cost} 🪙!\'');
+    } else {
+      alert("⚠️ Not enough coins!");
+    }
+  };
+};
+</script>
+
+</body>
+</html>
